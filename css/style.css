@@ -55,7 +55,7 @@ img { max-width: 100%; display: block; }
   justify-content: space-between;
 }
 
-.brand img { height: 54px; }
+.brand img { height: 62px; }
 
 .main-nav { display: flex; gap: 40px; }
 
@@ -330,8 +330,8 @@ img { max-width: 100%; display: block; }
 }
 
 .footer-logo {
-  width: 40px;
-  margin: 0 auto 10px;
+  width: 54px;
+  margin: 0 auto 12px;
 }
 
 .footer-name {
@@ -380,7 +380,7 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 480px) {
   .header-inner { padding: 0 20px; }
-  .brand img { height: 44px; }
+  .brand img { height: 50px; }
   .about { padding: 70px 18px 56px; }
   .cta { padding: 60px 18px; }
   .cta-card { padding: 32px 22px; border-radius: var(--radius-md); }
