@@ -34,22 +34,47 @@
 <main>
 
   <section class="hero" aria-label="Apresentação">
-    <img src="assets/img/hero.gif" alt="Mãos digitando código em um notebook" class="hero-media">
+    <video class="hero-media" autoplay muted loop playsinline preload="auto" aria-label="Mãos digitando código em um notebook">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-fade"></div>
   </section>
 
-  <section class="about" id="servicos">
+  <section class="about reveal" id="servicos">
     <div class="about-inner">
       <h1 class="about-title">Desenvolvemos sistemas e aplicações embarcadas customizados para IdC</h1>
-      <img src="assets/img/circuit.svg" alt="" class="circuit-art" aria-hidden="true">
+      <img src="assets/img/circuit.svg" alt="" class="circuit-art reveal" aria-hidden="true">
       <img src="assets/img/logo-white.png" alt="" class="about-badge" aria-hidden="true">
     </div>
   </section>
 
   <section class="cta" id="contato">
-    <a class="cta-inner" href="mailto:contato@code.inf.br">
-      <h2 class="cta-title">Entre em contato e<br>saiba mais</h2>
-      <img src="assets/img/browser-check.svg" alt="" class="cta-icon" aria-hidden="true">
-    </a>
+    <div class="cta-card reveal">
+      <div class="cta-intro">
+        <h2 class="cta-title">Entre em contato e<br>saiba mais</h2>
+        <p class="cta-subtitle">Preencha o formulário e retornamos o mais rápido possível.</p>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <input type="text" id="nome" name="nome" placeholder=" " required>
+          <label for="nome">Nome</label>
+        </div>
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder=" " required>
+          <label for="email">E-mail</label>
+        </div>
+        <div class="field">
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder=" " required></textarea>
+          <label for="mensagem">Mensagem</label>
+        </div>
+        <button type="submit" class="btn-submit">
+          Enviar mensagem
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+        </button>
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </section>
 
 </main>
