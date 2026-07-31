@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" fill="none">
-  <g stroke="#1257B0" stroke-width="4" stroke-linecap="round" opacity="0.9">
+  <g stroke="#14A6A6" stroke-width="4" stroke-linecap="round" opacity="0.9">
     <!-- left cluster -->
     <path d="M20 120 H90 L120 150 V210 L150 240 H230"/>
     <path d="M20 180 H60 L90 210 V260 H160 L190 290"/>
     <path d="M40 240 H100 V300 L130 330 H210"/>
-    <circle cx="20" cy="120" r="7" fill="#1257B0" stroke="none"/>
-    <circle cx="20" cy="180" r="7" fill="#1257B0" stroke="none"/>
-    <circle cx="40" cy="240" r="7" fill="#1257B0" stroke="none"/>
+    <circle cx="20" cy="120" r="7" fill="#14A6A6" stroke="none"/>
+    <circle cx="20" cy="180" r="7" fill="#14A6A6" stroke="none"/>
+    <circle cx="40" cy="240" r="7" fill="#14A6A6" stroke="none"/>
     <rect x="60" y="196" width="16" height="16" rx="2"/>
     <rect x="150" y="232" width="16" height="16" rx="2"/>
 
@@ -22,19 +22,19 @@
     <path d="M470 260 H520 L550 230 H640 L670 200 H740"/>
     <path d="M600 140 H650 L680 110 H760"/>
     <path d="M640 230 H700 L730 260 V320 H800"/>
-    <circle cx="600" cy="140" r="7" fill="#1257B0" stroke="none"/>
-    <circle cx="610" cy="390" r="7" fill="#1257B0" stroke="none"/>
-    <circle cx="800" cy="320" r="7" fill="#1257B0" stroke="none"/>
-    <circle cx="760" cy="110" r="7" fill="#1257B0" stroke="none"/>
+    <circle cx="600" cy="140" r="7" fill="#14A6A6" stroke="none"/>
+    <circle cx="610" cy="390" r="7" fill="#14A6A6" stroke="none"/>
+    <circle cx="800" cy="320" r="7" fill="#14A6A6" stroke="none"/>
+    <circle cx="760" cy="110" r="7" fill="#14A6A6" stroke="none"/>
     <rect x="500" y="222" width="16" height="16" rx="2"/>
     <rect x="670" y="192" width="16" height="16" rx="2"/>
     <rect x="720" y="252" width="16" height="16" rx="2"/>
 
     <!-- scattered small nodes -->
-    <circle cx="150" cy="240" r="5" fill="#1257B0" stroke="none"/>
-    <circle cx="190" cy="290" r="5" fill="#1257B0" stroke="none"/>
-    <circle cx="210" cy="330" r="5" fill="#1257B0" stroke="none"/>
-    <circle cx="740" cy="200" r="5" fill="#1257B0" stroke="none"/>
-    <circle cx="800" cy="320" r="5" fill="#1257B0" stroke="none"/>
+    <circle cx="150" cy="240" r="5" fill="#14A6A6" stroke="none"/>
+    <circle cx="190" cy="290" r="5" fill="#14A6A6" stroke="none"/>
+    <circle cx="210" cy="330" r="5" fill="#14A6A6" stroke="none"/>
+    <circle cx="740" cy="200" r="5" fill="#14A6A6" stroke="none"/>
+    <circle cx="800" cy="320" r="5" fill="#14A6A6" stroke="none"/>
   </g>
 </svg>
