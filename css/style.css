@@ -1456,8 +1456,16 @@ img { max-width: 100%; display: block; }
   .intro-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
   .values-grid { grid-template-columns: 1fr 1fr; }
 
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-visual { display: none; }
+  /* On narrow screens the logo sits above the copy instead of beside it */
+  .hero-inner { grid-template-columns: 1fr; gap: 8px; padding-top: calc(var(--header-h) + 24px); }
+  .hero-visual {
+    order: -1;
+    justify-self: start;
+    top: 0;
+    width: 132px;
+    margin-left: -14px;
+  }
+  .hero-halo { inset: 0; }
 }
 
 @media (max-width: 980px) {
