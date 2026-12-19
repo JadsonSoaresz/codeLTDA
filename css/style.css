@@ -1456,16 +1456,18 @@ img { max-width: 100%; display: block; }
   .intro-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
   .values-grid { grid-template-columns: 1fr 1fr; }
 
-  /* On narrow screens the logo sits above the copy instead of beside it */
-  .hero-inner { grid-template-columns: 1fr; gap: 8px; padding-top: calc(var(--header-h) + 24px); }
+  /* On narrow screens the logo becomes a large watermark behind the copy, bleeding off the right edge */
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-copy { position: relative; z-index: 1; }
   .hero-visual {
-    order: -1;
-    justify-self: start;
-    top: 0;
-    width: 132px;
-    margin-left: -14px;
+    position: absolute;
+    top: 14%;
+    right: -22%;
+    width: min(86vw, 440px);
+    pointer-events: none;
   }
-  .hero-halo { inset: 0; }
+  .hero-logo { opacity: 0.16; filter: drop-shadow(0 0 30px rgba(61, 219, 211, 0.4)); }
+  .hero-halo { opacity: 0.6; }
 }
 
 @media (max-width: 980px) {
