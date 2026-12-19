@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CODE Automação e Informática</title>
-<meta name="description" content="CODE Automação e Informática — desenvolvimento de sistemas e aplicações embarcadas customizados para IoT.">
+<meta name="description" content="CODE Automação e Informática — desenvolvimento de sistemas personalizados, integração tecnológica e automação de processos.">
 <meta name="theme-color" content="#0a1316">
 <link rel="icon" type="image/png" href="assets/img/logo-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,15 +18,12 @@
 
 <header class="site-header" id="site-header">
   <div class="header-inner">
-    <a href="#topo" class="brand" aria-label="CODE Automação e Informática — início">
-      <img src="assets/img/logo-white.png" alt="CODE Automação e Informática">
-    </a>
-
     <nav class="main-nav" id="main-nav">
       <a href="#topo">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#processo">Processo</a>
+      <a href="#sobre">Sobre a CODE</a>
+      <a href="#servicos">Soluções</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#portfolio">Portfólio</a>
       <a href="#contato" class="nav-cta">Fale conosco</a>
     </nav>
 
@@ -38,6 +35,7 @@
 
 <main>
 
+  <!-- 02. Banner principal -->
   <section class="hero" id="topo" aria-label="Apresentação">
     <video class="hero-media" id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
       <source src="assets/video/hero.mp4" type="video/mp4">
@@ -45,21 +43,30 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
 
+    <a href="#topo" class="brand" aria-label="CODE Automação e Informática — início">
+      <span class="brand-word">Code</span>
+    </a>
+
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>automação &amp; informática</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Automação e Informática</p>
         <h1 class="hero-title">
-          <span data-decode>Código que dá vida ao</span>
-          <span class="accent" data-decode>mundo físico.</span>
+          <span data-decode>Tecnologia sob medida</span>
+          <span class="accent" data-decode>para os desafios do seu negócio.</span>
         </h1>
-        <p class="hero-lead">Desenvolvemos sistemas e aplicações embarcadas customizados para IoT — do firmware no dispositivo ao software que conversa com ele.</p>
+        <p class="hero-lead">Integramos software, hardware e automação para desenvolver soluções alinhadas às necessidades da sua empresa, conectar equipamentos, simplificar processos e ampliar a capacidade de gestão da sua operação.</p>
         <div class="hero-actions">
           <a href="#contato" class="btn btn-primary magnetic">
-            Iniciar um projeto
+            Converse com nossa equipe
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
           </a>
-          <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+          <a href="#servicos" class="btn btn-ghost">Conheça nossas soluções</a>
         </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <span class="hero-halo"></span>
+        <img src="assets/img/logo-color.png" alt="" class="hero-logo">
       </div>
     </div>
 
@@ -68,13 +75,30 @@
     </a>
   </section>
 
-  <section class="about" id="sobre">
+  <!-- 03. Sobre a CODE -->
+  <section class="intro" id="sobre">
+    <div class="section-inner intro-grid">
+      <header class="intro-head">
+        <p class="eyebrow reveal">Sobre a CODE</p>
+        <h2 class="section-title reveal">Tecnologia com <span>propósito empresarial.</span></h2>
+      </header>
+      <div class="intro-body">
+        <p class="reveal">A CODE Automação e Informática desenvolve soluções tecnológicas personalizadas que integram software, hardware e automação.</p>
+        <p class="reveal">Compreendemos as características de cada operação para desenvolver tecnologias alinhadas às necessidades empresariais, conectando equipamentos, sistemas, informações e processos.</p>
+        <blockquote class="intro-quote reveal">Acreditamos que a tecnologia deve atender às necessidades do negócio, e não obrigar o negócio a se adaptar às suas limitações.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Nossa Especialidade -->
+  <section class="about" id="especialidade">
     <div class="about-inner">
-      <p class="eyebrow eyebrow-dark reveal">o que fazemos</p>
-      <h2 class="about-title reveal">Hardware e software pensados juntos, <span>desde a primeira linha.</span></h2>
+      <p class="eyebrow eyebrow-dark reveal">Nossa Especialidade</p>
+      <h2 class="about-title reveal">Inteligência tecnológica aplicada <span>à realidade do seu negócio.</span></h2>
+      <p class="about-lead reveal">Conectamos sistemas, dispositivos e processos para desenvolver soluções tecnológicas integradas, considerando as características, os objetivos e as necessidades de cada operação.</p>
 
       <div class="circuit-wrap reveal">
-        <svg class="circuit" id="circuit" viewBox="0 90 820 320" fill="none" role="img" aria-label="Ilustração de uma placa de circuito com sinais percorrendo as trilhas">
+        <svg class="circuit" id="circuit" viewBox="0 90 820 320" fill="none" role="img" aria-label="Ilustração de uma placa de circuito que conecta hardware, software, firmware, IoT e automação">
           <g class="traces" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
             <path pathLength="100" d="M20 120 H90 L120 150 V210 L150 240 H230"/>
             <path pathLength="100" d="M20 180 H60 L90 210 V260 H160 L190 290"/>
@@ -110,18 +134,106 @@
             <circle cx="210" cy="330" r="5"/>
             <circle cx="740" cy="200" r="5"/>
           </g>
+          <g class="spots" aria-hidden="true">
+            <g class="spot" data-cap="hardware" transform="translate(68 204)"><circle class="spot-hit" r="34"/><circle class="spot-ring" r="20"/></g>
+            <g class="spot" data-cap="firmware" transform="translate(300 270)"><circle class="spot-hit" r="62"/><circle class="spot-ring" r="56"/></g>
+            <g class="spot" data-cap="software" transform="translate(508 230)"><circle class="spot-hit" r="34"/><circle class="spot-ring" r="20"/></g>
+            <g class="spot" data-cap="iot" transform="translate(760 110)"><circle class="spot-hit" r="34"/><circle class="spot-ring" r="20"/></g>
+            <g class="spot" data-cap="automacao" transform="translate(610 390)"><circle class="spot-hit" r="34"/><circle class="spot-ring" r="20"/></g>
+          </g>
         </svg>
-        <p class="circuit-hint">passe o cursor sobre o circuito</p>
+        <p class="circuit-hint">Explore nossas capacidades tecnológicas e descubra como elas se complementam.</p>
+
+        <div class="caps" role="tablist" aria-label="Capacidades tecnológicas">
+          <button type="button" class="cap-tab" role="tab" id="tab-hardware" data-cap="hardware" aria-controls="cap-hardware" aria-selected="true">Hardware</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-software" data-cap="software" aria-controls="cap-software" aria-selected="false" tabindex="-1">Software</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-firmware" data-cap="firmware" aria-controls="cap-firmware" aria-selected="false" tabindex="-1">Firmware</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-iot" data-cap="iot" aria-controls="cap-iot" aria-selected="false" tabindex="-1">IoT</button>
+          <button type="button" class="cap-tab" role="tab" id="tab-automacao" data-cap="automacao" aria-controls="cap-automacao" aria-selected="false" tabindex="-1">Automação</button>
+        </div>
+
+        <div class="cap-panels">
+          <div class="cap-panel" role="tabpanel" id="cap-hardware" aria-labelledby="tab-hardware">
+            <span class="cap-index">01 / 05</span>
+            <h3>Hardware</h3>
+            <p>Dispositivos e equipamentos integrados às necessidades da sua operação.</p>
+          </div>
+          <div class="cap-panel" role="tabpanel" id="cap-software" aria-labelledby="tab-software" hidden>
+            <span class="cap-index">02 / 05</span>
+            <h3>Software</h3>
+            <p>Aplicações personalizadas para organizar informações, conectar sistemas e apoiar processos.</p>
+          </div>
+          <div class="cap-panel" role="tabpanel" id="cap-firmware" aria-labelledby="tab-firmware" hidden>
+            <span class="cap-index">03 / 05</span>
+            <h3>Firmware</h3>
+            <p>Inteligência embarcada para integrar dispositivos e controlar suas operações.</p>
+          </div>
+          <div class="cap-panel" role="tabpanel" id="cap-iot" aria-labelledby="tab-iot" hidden>
+            <span class="cap-index">04 / 05</span>
+            <h3>IoT</h3>
+            <p>Conectividade entre dispositivos, sistemas e informações para ampliar a visibilidade operacional.</p>
+          </div>
+          <div class="cap-panel" role="tabpanel" id="cap-automacao" aria-labelledby="tab-automacao" hidden>
+            <span class="cap-index">05 / 05</span>
+            <h3>Automação</h3>
+            <p>Tecnologia aplicada à simplificação de tarefas e à integração de processos.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 05. Proposta de Valor -->
+  <section class="values" id="proposta">
+    <div class="section-inner">
+      <header class="section-head">
+        <p class="eyebrow eyebrow-dark reveal">Proposta de Valor</p>
+        <h2 class="section-title reveal">Tecnologia alinhada <span>ao seu negócio.</span></h2>
+        <p class="section-lead reveal">Soluções personalizadas, capacidades tecnológicas integradas e desenvolvimento colaborativo para atender às necessidades específicas da sua empresa.</p>
+      </header>
+
+      <ul class="values-grid">
+        <li class="value reveal">
+          <span class="value-index">01</span>
+          <h3>Personalização</h3>
+          <p>Tecnologia desenvolvida considerando as características, os processos e os objetivos da sua operação.</p>
+        </li>
+        <li class="value reveal">
+          <span class="value-index">02</span>
+          <h3>Integração</h3>
+          <p>Software, hardware, dispositivos e informações conectados em uma estrutura tecnológica coerente.</p>
+        </li>
+        <li class="value reveal">
+          <span class="value-index">03</span>
+          <h3>Eficiência</h3>
+          <p>Automação de atividades e organização de processos para reduzir esforços operacionais repetitivos.</p>
+        </li>
+        <li class="value reveal">
+          <span class="value-index">04</span>
+          <h3>Colaboração</h3>
+          <p>Participação da sua empresa na compreensão, validação e evolução da solução tecnológica.</p>
+        </li>
+        <li class="value reveal">
+          <span class="value-index">05</span>
+          <h3>Inteligência operacional</h3>
+          <p>Informações e sistemas integrados para ampliar a compreensão e o acompanhamento das atividades empresariais.</p>
+        </li>
+        <li class="value reveal">
+          <span class="value-index">06</span>
+          <h3>Continuidade</h3>
+          <p>Acompanhamento da implantação e evolução tecnológica conforme as necessidades do projeto.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06. Nossas Soluções -->
   <section class="services" id="servicos">
     <div class="section-inner">
       <header class="section-head">
-        <p class="eyebrow reveal">serviços</p>
-        <h2 class="section-title reveal">Da placa à tela, <span>sob medida.</span></h2>
-        <p class="section-lead reveal">Cada projeto nasce do seu problema real — não de um pacote pronto.</p>
+        <p class="eyebrow reveal">Nossas Soluções</p>
+        <h2 class="section-title reveal">Soluções tecnológicas que respeitam <span>a singularidade do seu negócio.</span></h2>
+        <p class="section-lead reveal">Cada empresa possui necessidades, processos e desafios próprios. Desenvolvemos soluções personalizadas para integrar tecnologia à realidade da sua operação.</p>
       </header>
 
       <div class="bento">
@@ -130,8 +242,11 @@
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38"/><path class="br-l" d="M19 23l-5 5 5 5"/><path class="br-r" d="M29 23l5 5-5 5"/></svg>
           </div>
           <span class="card-index">01</span>
-          <h3>Sistemas sob medida</h3>
-          <p>Aplicações desenhadas para o seu processo e integradas aos seus equipamentos.</p>
+          <h3>Desenvolvimento de sistemas personalizados</h3>
+          <p>Conte com sistemas e aplicações desenvolvidos para atender às necessidades da sua empresa, integrar equipamentos, organizar informações e acompanhar a evolução dos seus processos.</p>
+          <ul class="card-tags" aria-label="Descritores">
+            <li>Personalização</li><li>Integração</li><li>Evolução</li>
+          </ul>
         </article>
 
         <article class="card reveal">
@@ -139,18 +254,23 @@
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="gear"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/></g></svg>
           </div>
           <span class="card-index">02</span>
-          <h3>Automação</h3>
-          <p>Automatize tarefas e processos repetitivos, reduzindo retrabalho e ganhando visibilidade sobre o que acontece na sua operação.</p>
+          <h3>Automação de Processos</h3>
+          <p>Simplifique atividades repetitivas, reduza esforços operacionais e amplie a visibilidade sobre seus processos com soluções de automação alinhadas à realidade da sua empresa.</p>
+          <ul class="card-tags" aria-label="Descritores">
+            <li>Eficiência</li><li>Controle</li><li>Produtividade</li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- 07. Como Trabalhamos -->
   <section class="process" id="processo">
     <div class="section-inner">
       <header class="section-head">
-        <p class="eyebrow eyebrow-dark reveal">processo</p>
-        <h2 class="section-title reveal">Do esboço ao <span>dispositivo em campo.</span></h2>
+        <p class="eyebrow eyebrow-dark reveal">Como Trabalhamos</p>
+        <h2 class="section-title reveal">Tecnologia construída com você, <span>para sua empresa.</span></h2>
+        <p class="section-lead reveal">Compreendemos suas necessidades, validamos possibilidades, desenvolvemos soluções e acompanhamos sua implantação em um processo colaborativo.</p>
       </header>
 
       <ol class="steps" id="steps">
@@ -158,72 +278,179 @@
         <li class="step">
           <span class="step-node" aria-hidden="true"></span>
           <span class="step-index">01</span>
-          <h3>Entendimento</h3>
-          <p>Conversamos sobre o problema, o ambiente e as restrições do seu projeto.</p>
+          <h3>Compreensão do negócio</h3>
+          <p>Conhecemos sua operação, identificamos necessidades, objetivos e restrições para definir uma solução alinhada à realidade da sua empresa.</p>
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true"></span>
           <span class="step-index">02</span>
-          <h3>Protótipo</h3>
-          <p>Validamos a ideia rápido, com hardware e software funcionando juntos.</p>
+          <h3>Prototipagem e Validação</h3>
+          <p>Desenvolvemos protótipos que permitem avaliar a integração entre hardware e software e validar a proposta tecnológica antes do desenvolvimento definitivo.</p>
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true"></span>
           <span class="step-index">03</span>
-          <h3>Desenvolvimento</h3>
-          <p>Construímos a solução final, com testes e documentação.</p>
+          <h3>Desenvolvimento e Testes</h3>
+          <p>Construímos a solução personalizada, realizamos testes de funcionamento e elaboramos a documentação técnica necessária ao projeto.</p>
         </li>
         <li class="step">
           <span class="step-node" aria-hidden="true"></span>
           <span class="step-index">04</span>
-          <h3>Implantação e suporte</h3>
-          <p>Acompanhamos a entrada em operação e evoluímos a solução com você.</p>
+          <h3>Implantação e Acompanhamento</h3>
+          <p>Acompanhamos a entrada em operação e a evolução da solução tecnológica, considerando as necessidades da sua empresa.</p>
         </li>
       </ol>
     </div>
   </section>
 
+  <!-- 08. Portfólio Tecnológico -->
+  <section class="portfolio" id="portfolio">
+    <div class="section-inner">
+      <header class="section-head">
+        <p class="eyebrow reveal">Portfólio Tecnológico</p>
+        <h2 class="section-title reveal">Conhecimento aplicado. <span>Soluções concretas.</span></h2>
+        <p class="section-lead reveal">Conheça as soluções desenvolvidas pela CODE e descubra como nossas capacidades tecnológicas podem ser aplicadas a diferentes necessidades empresariais e institucionais.</p>
+      </header>
+
+      <!--
+        Inserir aqui exclusivamente produtos e projetos efetivamente desenvolvidos pela CODE,
+        com identidade visual, descrição, imagem e link oficiais. Modelo de card:
+
+        <div class="portfolio-grid">
+          <a class="project reveal" href="LINK-OFICIAL" target="_blank" rel="noopener">
+            <img src="assets/img/portfolio/PROJETO.png" alt="NOME DO PROJETO">
+            <h3>NOME DO PROJETO</h3>
+            <p>Descrição do projeto.</p>
+          </a>
+        </div>
+      -->
+
+      <a href="#contato" class="btn btn-ghost reveal">
+        Converse com nossa equipe
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 09. Clientes: mantida oculta até haver logotipos de clientes reais e autorizados.
+       Para exibir, remova o atributo "hidden" e preencha .clients-grid. -->
+  <section class="clients" id="clientes" hidden>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title reveal">Instituições que confiam na CODE <span>e fazem a diferença.</span></h2>
+        <p class="section-lead reveal">Conheça as instituições que incorporam nossas soluções tecnológicas às suas atividades e aos seus processos.</p>
+      </header>
+      <ul class="clients-grid">
+        <!-- <li><img src="assets/img/clientes/CLIENTE.png" alt="NOME DO CLIENTE"></li> -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Perguntas Frequentes -->
+  <section class="faq" id="faq">
+    <div class="section-inner faq-grid">
+      <header class="section-head">
+        <p class="eyebrow eyebrow-dark reveal">Perguntas Frequentes</p>
+        <h2 class="section-title reveal">Conheça melhor <span>nossas soluções.</span></h2>
+      </header>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>A CODE desenvolve soluções personalizadas?</summary>
+          <p>Sim. Desenvolvemos sistemas e aplicações considerando as necessidades, os objetivos e as características de cada projeto.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>É possível integrar software e hardware em um mesmo projeto?</summary>
+          <p>Sim. A integração entre software, hardware e sistemas embarcados faz parte das capacidades tecnológicas da CODE.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>A CODE desenvolve soluções de automação?</summary>
+          <p>Sim. Desenvolvemos soluções para automatizar tarefas e processos, considerando as necessidades de cada operação.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Como começa o desenvolvimento de um projeto?</summary>
+          <p>O processo começa pela compreensão das necessidades, dos objetivos e das restrições do projeto. Essa etapa orienta a definição da solução tecnológica.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>É possível avaliar um protótipo antes do desenvolvimento definitivo?</summary>
+          <p>A prototipagem integra nosso processo de desenvolvimento e permite avaliar a proposta tecnológica antes da construção definitiva da solução.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>A CODE acompanha a implantação das soluções?</summary>
+          <p>Sim. O acompanhamento da implantação e a evolução da solução fazem parte do processo de desenvolvimento anunciado pela CODE.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Como solicitar uma proposta comercial?</summary>
+          <p>Entre em contato com nossa equipe e compartilhe as necessidades da sua empresa para iniciarmos a avaliação do projeto.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Vamos Conversar -->
   <section class="cta" id="contato">
     <div class="cta-card reveal">
       <div class="cta-intro">
-        <p class="eyebrow">contato</p>
-        <h2 class="cta-title">Tem uma ideia?<br>Vamos tirá-la do papel.</h2>
-        <p class="cta-subtitle">Preencha o formulário e retornamos o mais rápido possível.</p>
+        <p class="eyebrow">Vamos Conversar</p>
+        <h2 class="cta-title">Sua empresa tem desafios.<br>Vamos construir soluções.</h2>
+        <p class="cta-subtitle">Compartilhe as necessidades da sua operação com nossa equipe e conheça as possibilidades de desenvolvimento, integração e automação tecnológica para o seu negócio.</p>
         <a class="cta-mail" href="mailto:contato@code.inf.br">contato@code.inf.br</a>
       </div>
 
       <form class="contact-form" id="contact-form" novalidate>
         <div class="field">
           <input type="text" id="nome" name="nome" placeholder=" " autocomplete="name" required>
-          <label for="nome">Nome</label>
+          <label for="nome">Seu nome</label>
         </div>
         <div class="field">
           <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
-          <label for="email">E-mail</label>
+          <label for="email">E-mail profissional</label>
         </div>
-        <div class="field">
-          <textarea id="mensagem" name="mensagem" rows="4" placeholder=" " required></textarea>
-          <label for="mensagem">Mensagem</label>
+        <div class="field field-static">
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte-nos sobre sua operação, suas necessidades ou o projeto que pretende desenvolver." required></textarea>
+          <label for="mensagem">Qual desafio sua empresa precisa solucionar?</label>
         </div>
         <button type="submit" class="btn-submit magnetic" id="btn-submit">
-          <span class="btn-label">Enviar mensagem</span>
+          <span class="btn-label">Solicitar contato</span>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg>
         </button>
         <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
       </form>
+
+      <div class="form-success" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+        <h3>Obrigado pelo seu interesse na CODE.</h3>
+        <p>Recebemos sua mensagem. Nossa equipe entrará em contato para compreender suas necessidades e explorar as possibilidades tecnológicas para o seu negócio.</p>
+      </div>
     </div>
   </section>
 
 </main>
 
+<!-- 12. Rodapé institucional -->
 <footer class="site-footer">
-  <div class="footer-cup" aria-hidden="true">
-    <span class="steam"></span><span class="steam"></span><span class="steam"></span>
-    <img src="assets/img/logo-white.png" alt="" class="footer-logo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/img/logo-white.png" alt="CODE Automação e Informática" class="footer-logo">
+        <div>
+          <p class="footer-name">CODE Automação e Informática</p>
+          <p class="footer-tagline">Sistemas personalizados, integração tecnológica e automação de processos.</p>
+          <p class="rights">© <span id="year">2026</span> CODE Automação e Informática LTDA. Todos os direitos reservados.</p>
+        </div>
+      </div>
+
+      <div class="footer-side">
+        <nav class="footer-nav" aria-label="Rodapé">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Soluções</a>
+          <a href="#processo">Como trabalhamos</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="footer-mail" href="mailto:contato@code.inf.br">contato@code.inf.br</a>
+      </div>
+    </div>
   </div>
-  <p class="footer-name">CODE Automação e informática Ltda</p>
-  <p class="rights">© <span id="year">2026</span> · Todos os direitos reservados</p>
-  <p class="footer-made">feito com café e código</p>
 </footer>
 
 <script src="js/script.js"></script>

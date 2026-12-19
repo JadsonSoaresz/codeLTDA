@@ -24,6 +24,7 @@ const progressBar = document.querySelector('.scroll-progress span');
 const steps = document.getElementById('steps');
 const stepsFill = document.getElementById('steps-fill');
 const stepItems = [...steps.querySelectorAll('.step')];
+const lightSections = [...document.querySelectorAll('.about, .values, .process, .faq, .cta, .clients')];
 let lastY = window.scrollY;
 let ticking = false;
 
@@ -34,6 +35,13 @@ const updateScroll = () => {
   header.classList.toggle('scrolled', y > 10);
   header.classList.toggle('hidden', y > lastY && y > 400 && !mainNav.classList.contains('open'));
   lastY = y;
+
+  // Probe the line behind the nav so the glass can switch to dark text over light sections
+  const probe = header.offsetTop + header.offsetHeight / 2;
+  header.classList.toggle('on-light', lightSections.some(s => {
+    const r = s.getBoundingClientRect();
+    return r.top <= probe && r.bottom >= probe;
+  }));
 
   progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
@@ -62,12 +70,34 @@ const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+    moveBubble();
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 navLinks.forEach(a => {
   const section = document.querySelector(a.getAttribute('href'));
   if (section) sectionObserver.observe(section);
 });
+
+/* Glass bubble that glides to the hovered link, then settles back on the active one */
+const bubble = document.createElement('span');
+bubble.className = 'nav-bubble';
+bubble.setAttribute('aria-hidden', 'true');
+mainNav.prepend(bubble);
+
+let hovered = null;
+function moveBubble() {
+  const target = hovered || navLinks.find(a => a.classList.contains('active'));
+  bubble.classList.toggle('show', Boolean(target));
+  if (!target) return;
+  bubble.style.setProperty('--x', `${target.offsetLeft}px`);
+  bubble.style.setProperty('--w', `${target.offsetWidth}px`);
+}
+navLinks.forEach(a => {
+  a.addEventListener('mouseenter', () => { hovered = a; moveBubble(); });
+  a.addEventListener('mouseleave', () => { hovered = null; moveBubble(); });
+});
+window.addEventListener('resize', moveBubble);
+document.fonts?.ready.then(moveBubble);
 
 /* Reveal on scroll (siblings get a small stagger) */
 const revealTargets = document.querySelectorAll('.reveal');
@@ -85,6 +115,139 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15 });
 revealTargets.forEach(el => revealObserver.observe(el));
+
+/* ---------- Signature motion ---------- */
+const SCRAMBLE = '01<>/{}[]#$_=+*;';
+
+/* Section titles: wrap every word so it can rise from behind a mask */
+const splitWords = (root) => {
+  let wi = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const outer = document.createElement('span');
+          const inner = document.createElement('span');
+          outer.className = 'wd';
+          inner.textContent = part;
+          inner.style.setProperty('--wi', wi++);
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+        walk(child);
+      }
+    });
+  };
+  walk(root);
+};
+
+if (!reduceMotion) {
+  document.querySelectorAll('.section-title, .about-title, .cta-title').forEach(title => {
+    title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
+    splitWords(title);
+    [...title.children].forEach(c => c.setAttribute('aria-hidden', 'true'));
+    title.classList.add('split');
+    if (!title.classList.contains('reveal')) revealObserver.observe(title);
+  });
+}
+
+/* Small mono labels (01, 02 / 05...) scramble before settling */
+const scramble = (el) => {
+  const final = el.textContent;
+  let frame = 0;
+  const steps = 10;
+  const tick = () => {
+    frame++;
+    el.textContent = [...final].map((c, i) =>
+      c === ' ' || c === '/' || frame / steps > (i + 1) / final.length ? c : SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]
+    ).join('');
+    if (frame < steps) setTimeout(tick, 45);
+    else el.textContent = final;
+  };
+  tick();
+};
+
+/* Eyebrows type themselves in like a code comment */
+const typeOut = (el) => {
+  const text = el.textContent;
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  const out = document.createElement('span');
+  out.setAttribute('aria-hidden', 'true');
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  caret.setAttribute('aria-hidden', 'true');
+  el.append(out, caret);
+  return () => {
+    let i = 0;
+    const step = () => {
+      out.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, 28 + Math.random() * 40);
+      else caret.classList.add('done');
+    };
+    setTimeout(step, 250);
+  };
+};
+
+if (!reduceMotion) {
+  const onceVisible = (els, fn, threshold = 0.6) => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        fn(entry.target);
+      });
+    }, { threshold });
+    els.forEach(el => io.observe(el));
+  };
+
+  const typers = new Map();
+  [...document.querySelectorAll('.eyebrow')].filter(el => !el.querySelector('.eyebrow-dot')).forEach(el => typers.set(el, typeOut(el)));
+  onceVisible([...typers.keys()], el => typers.get(el)());
+
+  onceVisible(document.querySelectorAll('.value-index, .card-index'), scramble, 1);
+
+  const quote = document.querySelector('.intro-quote');
+  quote.style.setProperty('--qh', `${quote.offsetHeight}px`);
+  window.addEventListener('resize', () => quote.style.setProperty('--qh', `${quote.offsetHeight}px`));
+
+  /* Process numbers scramble the first time the rail reaches their step */
+  new MutationObserver((records) => records.forEach(r => {
+    const step = r.target;
+    if (step.classList.contains('on') && !step.dataset.seen) {
+      step.dataset.seen = '1';
+      scramble(step.querySelector('.step-index'));
+    }
+  })).observe(steps, { subtree: true, attributes: true, attributeFilter: ['class'] });
+}
+
+/* FAQ: answers open and close with their real height instead of snapping */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const answer = item.querySelector('p');
+  item.querySelector('summary').addEventListener('click', (e) => {
+    if (reduceMotion) return;
+    e.preventDefault();
+    const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    if (item.open) {
+      const anim = answer.animate(
+        [{ height: `${answer.offsetHeight}px`, paddingBottom: '24px', opacity: 1 }, { height: '0px', paddingBottom: '0px', opacity: 0 }],
+        { duration: 320, easing }
+      );
+      anim.onfinish = () => { item.open = false; };
+    } else {
+      item.open = true;
+      answer.animate(
+        [{ height: '0px', paddingBottom: '0px', opacity: 0 }, { height: `${answer.offsetHeight}px`, paddingBottom: '24px', opacity: 1 }],
+        { duration: 420, easing }
+      );
+    }
+  });
+});
 
 /* Hero title "decode": each glyph keeps its real width, a random one is painted over it until it resolves */
 const GLYPHS = '01<>/{}[]#$_=+*;';
@@ -198,14 +361,73 @@ if (finePointer) {
   circuit.addEventListener('pointerleave', () => hotTargets.forEach(t => t.el.classList.remove('hot')));
 }
 
+/* Circuit capabilities: tabs below the board and hotspots on it stay in sync */
+const capTabs = [...document.querySelectorAll('.cap-tab')];
+const capSpots = [...circuit.querySelectorAll('.spot')];
+
+const setCap = (key, focus = false) => {
+  capTabs.forEach(tab => {
+    const on = tab.dataset.cap === key;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) tab.focus();
+  });
+  capSpots.forEach(spot => spot.classList.toggle('active', spot.dataset.cap === key));
+};
+
+capTabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => setCap(tab.dataset.cap));
+  tab.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (e.key === 'Home' || e.key === 'End' || dir) {
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? capTabs.length - 1 : (i + dir + capTabs.length) % capTabs.length;
+      setCap(capTabs[next].dataset.cap, true);
+    }
+  });
+});
+
+capSpots.forEach(spot => {
+  spot.addEventListener('click', () => setCap(spot.dataset.cap));
+  if (finePointer) spot.addEventListener('pointerenter', () => setCap(spot.dataset.cap));
+});
+
+setCap(capTabs[0].dataset.cap);
+
 /* Service cards: spotlight follows the cursor */
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - r.left}px`);
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    if (finePointer && !reduceMotion) {
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    }
   });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
+
+/* CTA card: a soft light follows the cursor */
+const ctaCard = document.querySelector('.cta-card');
+ctaCard.addEventListener('pointermove', (e) => {
+  const r = ctaCard.getBoundingClientRect();
+  ctaCard.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  ctaCard.style.setProperty('--my', `${e.clientY - r.top}px`);
+});
+
+/* Hero logo drifts slightly against the cursor */
+if (finePointer && !reduceMotion) {
+  const heroVisual = document.querySelector('.hero-visual');
+  document.querySelector('.hero').addEventListener('pointermove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * -18;
+    const y = (e.clientY / window.innerHeight - 0.5) * -14;
+    heroVisual.style.setProperty('--px', `${x.toFixed(1)}px`);
+    heroVisual.style.setProperty('--py', `${y.toFixed(1)}px`);
+  });
+}
 
 /* Magnetic buttons */
 if (finePointer && !reduceMotion) {
@@ -220,17 +442,23 @@ if (finePointer && !reduceMotion) {
   });
 }
 
-/* Contact form */
+/* Contact form
+   FORM_ENDPOINT: URL of a form backend that accepts a JSON POST (e.g. Formspree).
+   While it is empty, the form falls back to opening the visitor's e-mail app, and the
+   thank-you message is NOT shown, since receipt cannot be confirmed that way. */
+const FORM_ENDPOINT = '';
 const CONTACT_EMAIL = 'contato@code.inf.br';
 const form = document.getElementById('contact-form');
 const formNote = document.getElementById('form-note');
+const formSuccess = document.getElementById('form-success');
 const submitBtn = document.getElementById('btn-submit');
+const submitLabel = submitBtn.querySelector('.btn-label');
 
 form.querySelectorAll('input, textarea').forEach(input => {
   input.addEventListener('input', () => input.parentElement.classList.remove('invalid'));
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const invalid = [...form.querySelectorAll('input, textarea')].filter(input => !input.value.trim() || !input.checkValidity());
@@ -249,6 +477,30 @@ form.addEventListener('submit', (event) => {
   const email = form.email.value.trim();
   const mensagem = form.mensagem.value.trim();
 
+  if (FORM_ENDPOINT) {
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Enviando...';
+    formNote.textContent = '';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ nome, email, mensagem, _subject: `Contato pelo site — ${nome}` }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      form.hidden = true;
+      formSuccess.hidden = false;
+      formSuccess.focus();
+    } catch {
+      formNote.textContent = `Não foi possível enviar agora. Tente novamente ou escreva para ${CONTACT_EMAIL}.`;
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Solicitar contato';
+    }
+    return;
+  }
+
   const subject = encodeURIComponent(`Contato pelo site — ${nome}`);
   const body = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\nMensagem:\n${mensagem}`);
 
@@ -263,7 +515,7 @@ form.addEventListener('submit', (event) => {
 
 /* A hello for whoever opens the devtools */
 console.log(
-  '%c☕ CODE%c\nCurioso pelo código? A gente também. Fale com a gente: contato@code.inf.br',
+  '%cCODE%c\nCurioso pelo código? A gente também. Fale com a gente: contato@code.inf.br',
   'font: 600 20px "Space Grotesk", sans-serif; color: #14a6a6;',
   'font: 12px "JetBrains Mono", monospace; color: #888;'
 );
